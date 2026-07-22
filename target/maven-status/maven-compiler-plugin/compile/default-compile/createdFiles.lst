@@ -1,0 +1,4 @@
+com\netflix\clone\model\MediaItem.class
+com\netflix\clone\controller\NetflixController.class
+com\netflix\clone\NetflixApplication.class
+com\netflix\clone\service\CatalogService.class

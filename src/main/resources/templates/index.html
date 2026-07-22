@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>imBetter flix • Minimalist Player</title>
+  <meta name="description" content="A minimalist video player streaming AWS S3 video powered by Spring Boot.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <link rel="stylesheet" th:href="@{/css/styles.css}" href="/css/styles.css">
+</head>
+<body>
+  <div class="minimal-app">
+
+    <!-- MINIMAL HEADER -->
+    <header class="minimal-header">
+      <div class="brand">
+        <span class="brand-name">imBetter<span class="brand-accent">flix</span></span>
+        <span class="version-tag">v1.0 • student edition</span>
+      </div>
+
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span class="status-text">Spring Boot 3 • AWS S3</span>
+      </div>
+    </header>
+
+    <!-- MAIN MINIMAL CONTENT -->
+    <main class="minimal-main">
+      <div class="player-card">
+
+        <!-- VIDEO STAGE -->
+        <div class="video-stage" id="video-stage">
+          <video 
+            id="main-video"
+            class="stage-video"
+            th:src="${s3VideoUrl}"
+            src="https://bucket-414061810706-us-east-1-an.s3.us-east-1.amazonaws.com/homelander.mp4"
+            autoplay 
+            muted 
+            loop 
+            playsinline>
+          </video>
+          
+          <div class="video-overlay-gradient"></div>
+          
+          <!-- BIG CENTER PLAY BUTTON -->
+          <button class="big-play-btn" id="big-play-btn" aria-label="Play Fullscreen Video">
+            <i data-lucide="play" class="fill-current"></i>
+          </button>
+        </div>
+
+        <!-- METADATA & CONTROLS -->
+        <div class="card-body">
+          <div class="meta-header">
+            <div>
+              <span class="tag">EXCLUSIVE STREAM</span>
+              <h1 class="video-title" th:text="${video.title}">Homelander: Unfiltered</h1>
+            </div>
+            <span class="badge-s3"><i data-lucide="cloud"></i> S3 Object MP4</span>
+          </div>
+
+          <p class="video-desc" th:text="${video.synopsis}">
+            Minimalist single-video stream powered by Spring Boot backend and AWS S3 cloud storage.
+          </p>
+
+          <!-- MINIMAL CUSTOM CONTROLS BAR -->
+          <div class="control-panel">
+            <div class="playback-controls">
+              <button class="icon-btn" id="btn-play-pause" title="Play/Pause">
+                <i data-lucide="pause" id="icon-play-pause"></i>
+              </button>
+
+              <button class="icon-btn" id="btn-rewind" title="Rewind 10s">
+                <i data-lucide="rotate-ccw"></i>
+              </button>
+
+              <button class="icon-btn" id="btn-forward" title="Forward 10s">
+                <i data-lucide="rotate-cw"></i>
+              </button>
+
+              <button class="icon-btn" id="btn-mute" title="Mute/Unmute">
+                <i data-lucide="volume-x" id="icon-mute"></i>
+              </button>
+
+              <span class="time-readout" id="time-readout">0:00 / 0:00</span>
+            </div>
+
+            <div class="action-controls">
+              <button class="btn-fullscreen" id="btn-fullscreen">
+                <i data-lucide="maximize-2"></i> Fullscreen
+              </button>
+            </div>
+          </div>
+
+          <!-- PROGRESS BAR SCRUBBER -->
+          <div class="scrubber-bar" id="scrubber-bar">
+            <div class="scrubber-fill" id="scrubber-fill"></div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- MINIMAL FOOTER -->
+    <footer class="minimal-footer">
+      <p>Built with Spring Boot 3 &amp; AWS S3 Cloud • imBetter flix Student Edition</p>
+    </footer>
+
+  </div>
+
+  <script th:src="@{/js/app.js}" src="/js/app.js"></script>
+</body>
+</html>
